@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
-import { ArrowDown, Github, Linkedin, Mail, Download, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail, Download, ArrowRight } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
+import HeroUniverse3D from './HeroUniverse3D';
 
 function useTyping(words, speed = 80, pause = 1800) {
   const [displayed, setDisplayed] = useState('');
@@ -26,16 +27,6 @@ function useTyping(words, speed = 80, pause = 1800) {
   }, [charIndex, deleting, wordIndex, words, speed, pause]);
 
   return displayed;
-}
-
-function FloatingCard({ className, children }) {
-  return (
-    <div
-      className={`absolute bg-white/90 backdrop-blur-sm rounded-2xl border border-warm-gray/50 shadow-lg p-4 animate-float ${className}`}
-    >
-      {children}
-    </div>
-  );
 }
 
 export default function Hero() {
@@ -155,53 +146,7 @@ export default function Hero() {
           <div
             className={`relative flex justify-center transition-all duration-700 delay-200 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
           >
-            {/* Portrait container */}
-            <div className="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
-              {/* Background shape */}
-              <div className="absolute inset-0 bg-accent/10 rounded-[40%_60%_60%_40%/40%_40%_60%_60%] animate-spin-slow" />
-
-              {/* Profile image placeholder */}
-              <div className="absolute inset-4 bg-cream-dark rounded-[38%_62%_58%_42%/42%_38%_62%_58%] overflow-hidden border-2 border-cream">
-                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-cream-dark to-warm-gray">
-                  {/* Silhouette placeholder */}
-                  <div className="w-20 h-20 rounded-full bg-warm-gray/80 mb-2" />
-                  <div className="w-28 h-16 rounded-t-full bg-warm-gray/60" />
-                  {/* Add your photo: replace this div with <img src="/your-photo.jpg" ... /> */}
-                </div>
-              </div>
-
-              {/* Floating card – stack */}
-              <FloatingCard className="-top-4 -left-8 md:-left-14 min-w-[140px]" style={{ animationDelay: '0s' }}>
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
-                    <span className="text-accent text-xs font-bold">JS</span>
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-text-primary">Full Stack</div>
-                    <div className="text-[10px] text-text-muted">MERN Developer</div>
-                  </div>
-                </div>
-              </FloatingCard>
-
-              {/* Floating card – location */}
-              <FloatingCard className="-bottom-4 -right-8 md:-right-10" style={{ animationDelay: '2s' }}>
-                <div className="flex items-center gap-2">
-                  <MapPin size={14} className="text-accent" />
-                  <div>
-                    <div className="text-xs font-bold text-text-primary">Coimbatore</div>
-                    <div className="text-[10px] text-text-muted">Tamil Nadu, India</div>
-                  </div>
-                </div>
-              </FloatingCard>
-
-              {/* Floating card – DSA */}
-              <FloatingCard className="bottom-12 -left-10 md:-left-16" style={{ animationDelay: '3.5s' }}>
-                <div className="text-center">
-                  <div className="text-lg font-bold text-text-primary">100+</div>
-                  <div className="text-[10px] text-text-muted">DSA Problems</div>
-                </div>
-              </FloatingCard>
-            </div>
+            <HeroUniverse3D />
           </div>
         </div>
 
