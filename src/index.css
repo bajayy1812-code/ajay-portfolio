@@ -9,11 +9,12 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-cream text-text-primary font-sans antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::-webkit-scrollbar {
@@ -37,7 +38,7 @@
   }
 
   .section-title {
-    @apply text-4xl md:text-5xl font-display font-bold text-text-primary leading-tight;
+    @apply text-3xl sm:text-4xl md:text-5xl font-display font-bold text-text-primary leading-tight;
   }
 
   .btn-primary {

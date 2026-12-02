@@ -20,6 +20,11 @@ export default function Navbar({ activeSection }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', menuOpen);
+    return () => document.body.classList.remove('menu-open');
+  }, [menuOpen]);
+
   const scrollTo = (href) => {
     setMenuOpen(false);
     const id = href.replace('#', '');
@@ -38,7 +43,7 @@ export default function Navbar({ activeSection }) {
             : 'bg-transparent'
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between">
           {/* Logo */}
           <button
             onClick={() => scrollTo('#home')}
@@ -90,16 +95,10 @@ export default function Navbar({ activeSection }) {
 
       {/* Mobile Menu */}
       <div
-        className={`fixed inset-0 z-40 bg-cream flex flex-col items-center justify-center gap-8 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 z-40 bg-cream flex flex-col items-center justify-center gap-6 sm:gap-8 px-6 transition-all duration-300 md:hidden ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <button
-          onClick={() => setMenuOpen(false)}
-          className="absolute top-5 right-6 p-2"
-        >
-          <X size={24} />
-        </button>
         {navLinks.map((link) => (
           <button
             key={link.href}

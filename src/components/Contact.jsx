@@ -52,10 +52,10 @@ export default function Contact() {
     }`;
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-cream">
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
+    <section id="contact" className="py-16 sm:py-24 md:py-32 bg-cream">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         {/* Header */}
-        <div className="reveal text-center mb-16">
+        <div className="reveal text-center mb-10 sm:mb-16">
           <div className="section-label mb-4">Get in Touch</div>
           <h2 className="section-title max-w-2xl mx-auto">
             Have a project or opportunity?{' '}
@@ -75,10 +75,10 @@ export default function Contact() {
                 <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
                   {item.icon}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-text-muted font-medium mb-0.5">{item.label}</div>
                   {item.href ? (
-                    <a href={item.href} className="text-sm font-medium text-text-primary hover:text-accent transition-colors">
+                    <a href={item.href} className="text-sm font-medium text-text-primary hover:text-accent transition-colors break-all">
                       {item.value}
                     </a>
                   ) : (

@@ -62,7 +62,7 @@ function App() {
   }, [initReveal]);
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-cream overflow-x-clip">
       <CustomCursor />
       <ScrollProgress />
       <Navbar activeSection={activeSection} />

@@ -22,10 +22,10 @@ export default function Footer() {
       <div className="relative border-t border-dark-border" />
 
       {/* CTA Section */}
-      <div className="relative max-w-7xl mx-auto px-6 md:px-10 pt-20 pb-12">
-        <div className="text-center mb-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-14 sm:pt-20 pb-10 sm:pb-12">
+        <div className="text-center mb-12 sm:mb-16">
           <div className="section-label text-accent/60 mb-6">Let's work together</div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8 max-w-3xl mx-auto">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8 max-w-3xl mx-auto">
             Have a project or opportunity in mind?{' '}
             <span className="text-accent">Let's get to work.</span>
           </h2>
@@ -71,7 +71,7 @@ export default function Footer() {
           <div>
             <div className="text-white/30 text-xs font-semibold tracking-widest uppercase mb-4">Contact</div>
             <div className="space-y-2">
-              <a href={`mailto:${personalInfo.email}`} className="block text-sm text-white/50 hover:text-white transition-colors">
+              <a href={`mailto:${personalInfo.email}`} className="block text-sm text-white/50 hover:text-white transition-colors break-all">
                 {personalInfo.email}
               </a>
               <a href={`tel:${personalInfo.phone}`} className="block text-sm text-white/50 hover:text-white transition-colors">

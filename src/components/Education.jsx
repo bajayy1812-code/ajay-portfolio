@@ -3,10 +3,10 @@ import { education, certifications, achievements, experience } from '../data/edu
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 md:py-32 bg-cream-dark">
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
+    <section id="education" className="py-16 sm:py-24 md:py-32 bg-cream-dark">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         {/* Header */}
-        <div className="reveal text-center mb-14">
+        <div className="reveal text-center mb-10 sm:mb-14">
           <div className="section-label mb-4">Background</div>
           <h2 className="section-title">Education &amp; Credentials</h2>
         </div>
@@ -25,7 +25,7 @@ export default function Education() {
                   <div key={i} className="pl-4 border-l-2 border-warm-gray/60 hover:border-accent transition-colors duration-200">
                     <div className="text-sm font-semibold text-text-primary">{edu.institution}</div>
                     <div className="text-xs text-text-secondary mt-0.5">{edu.degree}</div>
-                    <div className="flex items-center gap-3 mt-1.5">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5">
                       <span className="text-xs text-text-muted">{edu.period}</span>
                       <span className="w-1 h-1 rounded-full bg-warm-gray" />
                       <span className="text-xs font-semibold text-accent">{edu.score}</span>
@@ -93,7 +93,7 @@ export default function Education() {
               </div>
               {experience.map((exp, i) => (
                 <div key={i}>
-                  <div className="flex items-start justify-between mb-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                     <div>
                       <div className="text-sm font-bold text-text-primary">{exp.role}</div>
                       <div className="text-xs text-accent font-medium">{exp.company}</div>

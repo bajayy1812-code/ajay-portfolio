@@ -91,7 +91,7 @@ const INFO_CARDS = [
     title: 'Full Stack Developer',
     subtitle: 'MERN Stack Developer',
     icon: Layers,
-    position: 'top-2 left-0 sm:left-2 lg:-left-4',
+    position: 'top-2 sm:-left-10 md:-left-14 lg:-left-4',
     delay: 0.15,
     depth: 18,
   },
@@ -100,7 +100,7 @@ const INFO_CARDS = [
     title: '100+',
     subtitle: 'DSA Problems Solved',
     icon: Code2,
-    position: 'top-6 right-0 sm:right-2 lg:-right-4',
+    position: 'top-6 sm:-right-10 md:-right-14 lg:-right-4',
     delay: 0.25,
     depth: 22,
   },
@@ -109,7 +109,7 @@ const INFO_CARDS = [
     title: '2+',
     subtitle: 'Projects Built',
     icon: FolderGit2,
-    position: 'bottom-28 left-0 sm:left-2 lg:-left-6',
+    position: 'bottom-28 sm:-left-10 md:-left-14 lg:-left-6',
     delay: 0.35,
     depth: 16,
   },
@@ -118,7 +118,7 @@ const INFO_CARDS = [
     title: '1',
     subtitle: 'MERN Internship Completed',
     icon: Briefcase,
-    position: 'bottom-24 right-0 sm:right-2 lg:-right-6',
+    position: 'bottom-24 sm:-right-10 md:-right-14 lg:-right-6',
     delay: 0.45,
     depth: 20,
   },
@@ -245,7 +245,12 @@ export default function HeroUniverse3D() {
 
   const handleMouseMove = (e) => {
     if (!containerRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(pointer: coarse)').matches
+    ) {
+      return;
+    }
     const rect = containerRef.current.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -342,7 +347,7 @@ export default function HeroUniverse3D() {
       </div>
 
       {/* Main 3D Orbital Stage */}
-      <div className="relative w-[290px] h-[290px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] flex items-center justify-center universe-perspective">
+      <div className="relative w-[270px] h-[270px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] flex items-center justify-center universe-perspective">
         {/* Desktop/Tablet Floating Info Cards */}
         {INFO_CARDS.map((card) => {
           const Icon = card.icon;
@@ -379,19 +384,19 @@ export default function HeroUniverse3D() {
           }`}
         >
           {/* Outer Orbit Ring */}
-          <div className="absolute w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] rounded-full border border-warm-gray/70 shadow-[inset_0_0_24px_rgba(196,98,45,0.04)] pointer-events-none" />
+          <div className="absolute w-[236px] h-[236px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] rounded-full border border-warm-gray/70 shadow-[inset_0_0_24px_rgba(196,98,45,0.04)] pointer-events-none" />
 
           {/* Subtle tilted 3D decorative ring */}
           <div
-            className="absolute w-[280px] h-[280px] sm:w-[344px] sm:h-[344px] lg:w-[380px] lg:h-[380px] rounded-full border border-dashed border-accent/20 pointer-events-none"
+            className="absolute w-[254px] h-[254px] sm:w-[344px] sm:h-[344px] lg:w-[380px] lg:h-[380px] rounded-full border border-dashed border-accent/20 pointer-events-none"
             style={{ transform: 'rotateX(62deg) rotateY(-14deg)' }}
           />
 
           {/* Inner Orbit Ring */}
-          <div className="absolute w-[176px] h-[176px] sm:w-[216px] sm:h-[216px] lg:w-[240px] lg:h-[240px] rounded-full border border-accent/25 pointer-events-none" />
+          <div className="absolute w-[158px] h-[158px] sm:w-[216px] sm:h-[216px] lg:w-[240px] lg:h-[240px] rounded-full border border-accent/25 pointer-events-none" />
 
           {/* Outer Orbiting Icons (Node.js, Express.js, MongoDB) */}
-          <div className="absolute w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] animate-orbit-outer pointer-events-none">
+          <div className="absolute w-[236px] h-[236px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] animate-orbit-outer pointer-events-none">
             {outerItems.map((tech) => (
               <div
                 key={tech.id}
@@ -425,7 +430,7 @@ export default function HeroUniverse3D() {
           </div>
 
           {/* Inner Orbiting Icons (JavaScript, React.js) */}
-          <div className="absolute w-[176px] h-[176px] sm:w-[216px] sm:h-[216px] lg:w-[240px] lg:h-[240px] animate-orbit-inner pointer-events-none">
+          <div className="absolute w-[158px] h-[158px] sm:w-[216px] sm:h-[216px] lg:w-[240px] lg:h-[240px] animate-orbit-inner pointer-events-none">
             {innerItems.map((tech) => (
               <div
                 key={tech.id}

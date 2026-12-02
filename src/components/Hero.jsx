@@ -62,8 +62,8 @@ export default function Hero() {
       <div className="absolute top-20 right-10 w-64 h-64 rounded-full bg-accent/5 blur-3xl pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-48 h-48 rounded-full bg-accent/8 blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-10 w-full py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 w-full py-10 sm:py-14 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           {/* LEFT */}
           <div
             className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
@@ -77,7 +77,7 @@ export default function Hero() {
             </div>
 
             {/* Headline */}
-            <h1 className="font-display text-4xl md:text-5xl xl:text-6xl font-bold text-text-primary leading-[1.1] mb-6">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold text-text-primary leading-[1.1] mb-6">
               Building thoughtful
               <br />
               <span className="text-accent">digital experiences</span>
@@ -152,7 +152,7 @@ export default function Hero() {
 
         {/* Scroll indicator */}
         <div
-          className={`flex flex-col items-center gap-2 mt-16 transition-all duration-700 delay-500 ${visible ? 'opacity-100' : 'opacity-0'}`}
+          className={`flex flex-col items-center gap-2 mt-10 lg:mt-16 transition-all duration-700 delay-500 ${visible ? 'opacity-100' : 'opacity-0'}`}
         >
           <span className="text-xs text-text-muted tracking-widest uppercase">Scroll</span>
           <button
