@@ -9,6 +9,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
     overflow-x: clip;
   }
 
@@ -127,6 +128,7 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after {
@@ -207,5 +209,3 @@ body.menu-open {
 .animate-sphere-float {
   animation: sphere-float 7s ease-in-out infinite;
 }
-
-

@@ -9,7 +9,6 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
-import CustomCursor from './components/CustomCursor';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -63,10 +62,12 @@ function App() {
 
   return (
     <div className="min-h-screen bg-cream overflow-x-clip">
-      <CustomCursor />
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-cream focus:p-3">
+        Skip to content
+      </a>
       <ScrollProgress />
       <Navbar activeSection={activeSection} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />

@@ -46,10 +46,9 @@ export const projects = [
       'MongoDB data persistence',
       'REST API integration',
     ],
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: null,
+    githubUrl: null,
     image: null,
     color: '#1a1a1a',
   },
 ];
-
