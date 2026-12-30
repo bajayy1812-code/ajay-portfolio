@@ -1,11 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
 
+const emptyForm = { name: '', email: '', subject: '', message: '', website: '' };
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
-  const [draftRequested, setDraftRequested] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+  const sending = useRef(false);
+  const requestId = useRef(null);
 
   const validate = () => {
     const e = {};
@@ -18,30 +23,48 @@ export default function Contact() {
   };
 
   const handleChange = (e) => {
+    requestId.current = null;
+    setFeedback(null);
     setForm({ ...form, [e.target.name]: e.target.value });
     if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (sending.current) return;
     const nextErrors = validate();
     setErrors(nextErrors);
-    setDraftRequested(false);
+    setFeedback(null);
     const firstInvalid = Object.keys(nextErrors)[0];
     if (firstInvalid) {
       event.currentTarget.elements.namedItem(firstInvalid)?.focus();
       return;
     }
 
-    const subject = encodeURIComponent(form.subject.trim());
-    const body = encodeURIComponent(
-      `Name: ${form.name.trim()}
-Email: ${form.email.trim()}
-
-${form.message.trim()}`
-    );
-    setDraftRequested(true);
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    sending.current = true;
+    setPending(true);
+    try {
+      requestId.current ??= crypto.randomUUID();
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, requestId: requestId.current }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.sent !== true) {
+        setFeedback({ error: true, text: result.error || 'Could not send your message. Please try again.' });
+        return;
+      }
+      requestId.current = null;
+      setForm(emptyForm);
+      setFeedback({ error: false, text: 'Message sent. Thanks for getting in touch.' });
+    } catch {
+      setFeedback({ error: true, text: 'Could not confirm that your message was sent. Please try again.' });
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
   };
 
   const inputClass = (field) =>
@@ -104,26 +127,26 @@ ${form.message.trim()}`
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-medium text-text-secondary mb-1.5">Full Name</label>
-                    <input id="contact-name" name="name" autoComplete="name" required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} value={form.name} onChange={handleChange} className={inputClass('name')} placeholder="Your name" />
+                    <input id="contact-name" name="name" maxLength={100} disabled={pending} autoComplete="name" required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} value={form.name} onChange={handleChange} className={inputClass('name')} placeholder="Your name" />
                     {errors.name && <p id="contact-name-error" className="text-xs text-red-500 mt-1">{errors.name}</p>}
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-medium text-text-secondary mb-1.5">Email Address</label>
-                    <input id="contact-email" name="email" autoComplete="email" required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} type="email" value={form.email} onChange={handleChange} className={inputClass('email')} placeholder="your@email.com" />
+                    <input id="contact-email" name="email" maxLength={254} disabled={pending} autoComplete="email" required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} type="email" value={form.email} onChange={handleChange} className={inputClass('email')} placeholder="your@email.com" />
                     {errors.email && <p id="contact-email-error" className="text-xs text-red-500 mt-1">{errors.email}</p>}
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="contact-subject" className="block text-xs font-medium text-text-secondary mb-1.5">Subject</label>
-                  <input id="contact-subject" name="subject" required aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "contact-subject-error" : undefined} value={form.subject} onChange={handleChange} className={inputClass('subject')} placeholder="Project inquiry, job opportunity…" />
+                  <input id="contact-subject" name="subject" maxLength={150} disabled={pending} required aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "contact-subject-error" : undefined} value={form.subject} onChange={handleChange} className={inputClass('subject')} placeholder="Project inquiry, job opportunity…" />
                   {errors.subject && <p id="contact-subject-error" className="text-xs text-red-500 mt-1">{errors.subject}</p>}
                 </div>
 
                 <div>
                   <label htmlFor="contact-message" className="block text-xs font-medium text-text-secondary mb-1.5">Message</label>
                   <textarea
-                    id="contact-message" name="message" required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined}
+                    id="contact-message" name="message" maxLength={4000} disabled={pending} required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined}
                     value={form.message}
                     onChange={handleChange}
                     rows={5}
@@ -133,13 +156,15 @@ ${form.message.trim()}`
                   {errors.message && <p id="contact-message-error" className="text-xs text-red-500 mt-1">{errors.message}</p>}
                 </div>
 
-                <button type="submit" className="btn-primary w-full justify-center">
-                  Open Email Draft <Send size={16} />
+                <div hidden>
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={handleChange} />
+                </div>
+                <button type="submit" disabled={pending} className="btn-primary w-full justify-center disabled:opacity-60">
+                  {pending ? 'Sending…' : 'Send Message'} <Send size={16} />
                 </button>
-                <p role="status" className="text-sm text-text-secondary">
-                  {draftRequested
-                    ? 'Send the draft from your email app. If it did not open, use the email address listed above.'
-                    : 'This form prepares a draft in your email app.'}
+                <p role="status" className={feedback?.error ? 'text-sm text-red-700' : 'text-sm text-text-secondary'}>
+                  {feedback?.text}
                 </p>
               </form>
             </div>
