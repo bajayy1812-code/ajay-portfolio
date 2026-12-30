@@ -10,8 +10,8 @@ export default {
         'warm-gray': '#D4CFC6',
         'text-primary': '#1A1A1A',
         'text-secondary': '#6B6560',
-        'text-muted': '#9C9590',
-        accent: '#C4622D',
+        'text-muted': '#6F6862',
+        accent: '#A3501F',
         'accent-light': '#E07A45',
         'accent-dark': '#A3501F',
         dark: '#111111',
@@ -49,4 +49,3 @@ export default {
   },
   plugins: [],
 };
-

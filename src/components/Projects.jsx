@@ -45,7 +45,7 @@ export default function Projects() {
 
         {/* Project Card */}
         <div
-          className="reveal bg-dark-card rounded-3xl border border-dark-border overflow-hidden"
+          className="bg-dark-card rounded-3xl border border-dark-border overflow-hidden"
           key={project.id}
         >
           <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -134,7 +134,7 @@ export default function Projects() {
 
               {/* Buttons */}
               <div className="flex flex-wrap gap-2.5 sm:gap-3 mt-auto">
-                {project.liveUrl && project.liveUrl !== '#' ? (
+                {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -143,12 +143,8 @@ export default function Projects() {
                   >
                     Live Demo <ExternalLink size={14} />
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm border border-white/10 text-white/30 rounded-full cursor-not-allowed">
-                    Live Demo <ExternalLink size={14} />
-                  </span>
-                )}
-                {project.githubUrl && project.githubUrl !== '#' ? (
+                ) : null}
+                {project.githubUrl ? (
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -157,11 +153,7 @@ export default function Projects() {
                   >
                     GitHub <Github size={14} />
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm border border-white/10 text-white/30 rounded-full cursor-not-allowed">
-                    GitHub <Github size={14} />
-                  </span>
-                )}
+                ) : null}
               </div>
             </div>
           </div>
@@ -173,6 +165,8 @@ export default function Projects() {
             <button
               key={i}
               onClick={() => setCurrent(i)}
+              aria-label={`Show ${projects[i].title}`}
+              aria-pressed={i === current}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === current ? 'w-8 bg-accent' : 'w-1.5 bg-white/20 hover:bg-white/40'
               }`}
@@ -183,4 +177,3 @@ export default function Projects() {
     </section>
   );
 }
-
